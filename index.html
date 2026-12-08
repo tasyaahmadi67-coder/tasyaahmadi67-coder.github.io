@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengamatan Tanaman Agronomi</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🌱 Pengamatan Tanaman</h1><span id="who"></span><button id="out" hidden>Keluar</button></header>
+<main>
+<section id="login" class="card">
+  <h2>Masuk</h2>
+  <label for="kode">Kode akses (dari asisten dosen)</label>
+  <input id="kode" type="password" autocomplete="off">
+  <button class="p" id="btnLogin">Masuk</button><p id="lerr" class="err" role="alert"></p>
+</section>
+<div id="app" hidden>
+  <section class="card" id="cuaca" aria-live="polite">Memuat cuaca…</section>
+  <section class="card" id="formsec" hidden>
+    <h2>➕ Catat Kegiatan</h2>
+    <div class="grid">
+      <div><label for="tanggal">Tanggal</label><input id="tanggal" type="date"></div>
+      <div><label for="tanaman">Tanaman / petak</label><input id="tanaman" placeholder="Contoh: Cabai petak A"></div>
+      <div><label for="kegiatan">Kegiatan</label><select id="kegiatan"></select></div>
+      <div><label for="tinggi">Tinggi (cm)</label><input id="tinggi" type="number" min="0" step="0.1"></div>
+      <div><label for="daun">Jumlah daun</label><input id="daun" type="number" min="0"></div>
+      <div><label for="hama">🐛 Hama</label><select id="hama" class="sev"></select></div>
+      <div><label for="gulma">🌿 Gulma</label><select id="gulma" class="sev"></select></div>
+      <div><label for="penyakit">🦠 Penyakit</label><select id="penyakit" class="sev"></select></div>
+    </div>
+    <label for="catatan">Catatan (jenis hama/gulma/penyakit, pupuk, dosis, dll.)</label>
+    <textarea id="catatan"></textarea>
+    <label for="foto">Foto (opsional)</label><input id="foto" type="file" accept="image/*">
+    <p class="mu">Cuaca saat ini ikut tercatat otomatis.</p>
+    <button class="p" id="simpan">💾 Simpan ke Spreadsheet</button> <span id="msg" role="status"></span>
+  </section>
+  <section class="card">
+    <h2 id="lt">Data</h2>
+    <div class="row">
+      <input id="fq" placeholder="Cari nama, tanaman, kegiatan…" aria-label="Cari">
+      <select id="fs" aria-label="Filter status"><option value="">Semua status</option><option>Menunggu</option><option>Disetujui</option><option>Perlu revisi</option></select>
+      <button id="reload">🔄 Muat ulang</button><button id="csv">⬇ CSV</button><a id="sheet" target="_blank" rel="noopener" hidden>📊 Buka Spreadsheet</a>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="sc"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Tanaman</th><th>Kegiatan</th><th>H/G/P</th><th>Cuaca</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+</div>
+</main>
+<dialog id="rv"><form method="dialog">
+  <h3>Review</h3><p id="rvinfo"></p>
+  <label for="rvs">Status</label><select id="rvs"><option>Disetujui</option><option>Perlu revisi</option></select>
+  <label for="rvk">Komentar</label><textarea id="rvk"></textarea>
+  <div class="row"><button class="p" id="rvok" value="ok">Simpan</button><button value="x">Batal</button></div>
+</form></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
